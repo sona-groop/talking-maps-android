@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Talking Maps</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p id="status" role="status" aria-live="polite" class="status"></p>
+
+<main id="main" class="page">
+  <h1>Talking Maps</h1>
+  <label for="m-loc">Location</label>
+  <select id="m-loc"></select>
+  <p id="m-summary"></p>
+  <button id="m-refresh">Refresh</button>
+  <h2>Sections</h2>
+  <nav aria-label="Sections" class="bar">
+    <button data-go="weather">Weather</button>
+    <button data-go="alerts">Alerts</button>
+    <button data-go="explore">Explore the map</button>
+    <button data-go="nearby">Nearby</button>
+    <button data-go="directions">Directions</button>
+    <button data-go="places">Places</button>
+    <button data-go="settings">Settings</button>
+    <button data-go="help">Help</button>
+  </nav>
+</main>
+
+<main id="weather" class="page" hidden>
+  <h1>Weather</h1>
+  <button class="back">Back to the first screen</button>
+  <button id="w-refresh">Refresh</button>
+  <div id="w-out" class="lines"></div>
+</main>
+
+<main id="alerts" class="page" hidden>
+  <h1>Alerts</h1>
+  <button class="back">Back to the first screen</button>
+  <h2>Weather alerts for this place</h2>
+  <div id="a-out" class="lines"></div>
+  <h2>Recent notifications, newest first</h2>
+  <div id="a-history" class="lines"></div>
+  <button id="a-check">Check all places now</button>
+  <button id="a-clear">Clear history</button>
+</main>
+
+<main id="explore" class="page" hidden>
+  <h1>Explore the map</h1>
+  <button class="back">Back to the first screen</button>
+  <div id="e-out" class="lines"></div>
+  <h2>Move</h2>
+  <p>Or use the arrow keys here: Up for north, Right for east, Down for south, Left for west, Plus and Minus to zoom.</p>
+  <div class="bar" id="e-moves">
+    <button id="e-n">North</button><button id="e-e">East</button><button id="e-s">South</button><button id="e-w">West</button>
+    <button id="e-in">Zoom in, smaller moves</button><button id="e-out-z">Zoom out, bigger moves</button>
+  </div>
+  <h2>Here</h2>
+  <div class="bar">
+    <button id="e-here">What's here</button>
+    <button id="e-near">Find places near here</button>
+    <button id="e-home">Back to my place</button>
+    <button id="e-me">Go to where I am now</button>
+    <button id="e-maps">Open here in Google Maps</button>
+  </div>
+</main>
+
+<main id="nearby" class="page" hidden>
+  <h1>Nearby</h1>
+  <button class="back">Back to the first screen</button>
+  <div class="grid">
+    <label for="n-from">Look near</label><select id="n-from"></select>
+    <label for="n-kind">Kind of place</label><select id="n-kind"></select>
+    <label for="n-radius">How far</label><select id="n-radius"></select>
+    <label for="n-name">Or a name to look for</label><input id="n-name" type="search" placeholder="For example Dunkin or Krispy Kreme">
+  </div>
+  <button id="n-find">Find</button>
+  <div id="n-out" class="rows"></div>
+</main>
+
+<main id="directions" class="page" hidden>
+  <h1>Directions</h1>
+  <button class="back">Back to the first screen</button>
+  <div class="grid">
+    <label for="d-from">From</label><input id="d-from" placeholder="Leave empty for the place you're looking at">
+  </div>
+  <button id="d-me">Start from where I am now</button>
+  <div class="grid">
+    <label for="d-to">To</label><input id="d-to" placeholder="An address, a city and state, or a name like Dunkin">
+    <label for="d-mode">Travel by</label><select id="d-mode"></select>
+    <label for="d-arrive">Arrive by, optional</label><input id="d-arrive" placeholder="Leave empty to go now, or type 5:30 PM" aria-describedby="d-arrive-help">
+  </div>
+  <p id="d-arrive-help" class="hint">When you want to get there, like 5:30 PM, tomorrow 8 AM, or Friday 9 AM. Talking Maps works out when to leave.</p>
+  <div class="checks">
+    <label><input type="checkbox" data-key="avoid_tolls"> Avoid tolls (needs a Google key)</label>
+    <label><input type="checkbox" data-key="avoid_highways"> Avoid highways (needs a Google key)</label>
+    <label><input type="checkbox" data-key="avoid_ferries"> Avoid ferries (needs a Google key)</label>
+  </div>
+  <div class="bar">
+    <button id="d-get">Get directions</button>
+    <button id="d-nearest">Directions to the nearest one with this name</button>
+    <button id="d-nav">Open the trip in Google Maps</button>
+  </div>
+  <label for="d-choice">Route choice</label>
+  <select id="d-choice"><option>Get directions first</option></select>
+  <div class="bar">
+    <button id="d-share">Share trip</button>
+    <button id="d-plan">Remind me when to leave</button>
+  </div>
+  <div id="d-out" class="lines"></div>
+  <h2>Watch a route for traffic</h2>
+  <p>Needs a Google key. Get driving directions first, then watch the route. Talking Maps tells you when the drive is slower than usual.</p>
+  <label for="d-rname">Route name</label><input id="d-rname" placeholder="For example To work">
+  <button id="d-watch">Watch this route</button>
+  <div id="d-routes" class="rows"></div>
+  <button id="d-check">Check traffic now</button>
+  <h2>Planned trips</h2>
+  <p>Type a time in Arrive by, get directions, then choose Remind me when to leave. You hear a reminder 10 minutes before it's time to leave, and again when it is.</p>
+  <div id="d-trips" class="rows"></div>
+</main>
+
+<main id="places" class="page" hidden>
+  <h1>Places</h1>
+  <button class="back">Back to the first screen</button>
+  <h2>Find a place</h2>
+  <label for="p-find">Address, city and state, or zip code</label>
+  <input id="p-find" type="search" placeholder="For example 12 Main Street, Springfield IL">
+  <button id="p-go">Find</button>
+  <button id="p-me">Use where I am now</button>
+  <div id="p-found" class="rows"></div>
+  <h2>Saved places</h2>
+  <div id="p-saved" class="rows"></div>
+</main>
+
+<main id="settings" class="page" hidden>
+  <h1>Settings</h1>
+  <button class="back">Back to the first screen</button>
+  <h2>Units</h2>
+  <div class="checks"><label><input type="checkbox" data-key="metric"> Metric units: Celsius and kilometers</label></div>
+  <h2>Alerts</h2>
+  <div class="checks">
+    <label><input type="checkbox" data-key="alert_severe"> Severe weather alerts</label>
+    <label><input type="checkbox" data-key="alert_rain"> Rain or snow starting or coming soon</label>
+    <label><input type="checkbox" data-key="alert_sunny"> Nice sunny days</label>
+    <label><input type="checkbox" data-key="alert_traffic"> Traffic on watched routes (needs a Google key)</label>
+    <label><input type="checkbox" data-key="keep_watching"> Keep watching in the notification area when the window is closed</label>
+    <label><input type="checkbox" data-key="start_with_windows"> Start Talking Maps when Windows starts, in the notification area</label>
+  </div>
+  <label for="s-every">How often to check</label>
+  <select id="s-every"><option value="15">Every 15 minutes</option><option value="30">Every 30 minutes</option><option value="60">Every hour</option><option value="120">Every 2 hours</option></select>
+  <div class="grid">
+    <label for="s-lo">A nice day is at least this warm, in Fahrenheit</label><input id="s-lo" type="number">
+    <label for="s-hi">And at most this warm, in Fahrenheit</label><input id="s-hi" type="number">
+    <label for="s-tm">Tell me about traffic this many minutes slower than usual</label><input id="s-tm" type="number">
+  </div>
+  <button id="s-nums">Save these numbers</button>
+  <h2>How you're told</h2>
+  <div class="checks">
+    <label><input type="checkbox" data-key="notify"> Windows notifications</label>
+    <label><input type="checkbox" data-key="speak_alerts"> Speak alerts aloud with a Windows voice</label>
+    <label><input type="checkbox" data-key="help_at_start"> Show the help every time Talking Maps opens</label>
+  </div>
+  <button id="s-winnote">Notification settings in Windows</button>
+  <h2>Sound effects</h2>
+  <p>Short sounds tell you what happened before the voice does. On the map, east is heard in your right ear and west in your left; north is higher and south lower.</p>
+  <div class="checks"><label><input type="checkbox" data-key="sounds"> Sound effects</label></div>
+  <label for="s-vol">Sound effect volume</label>
+  <select id="s-vol"></select>
+  <h2>Hear every sound</h2>
+  <p>Choose one to hear it. Each one plays even when sound effects are off.</p>
+  <div id="s-sounds" class="bar"></div>
+  <h2>Google key (optional)</h2>
+  <p>Without a key, Talking Maps uses free services: OpenStreetMap, Open-Meteo and the US National Weather Service.
+  A Google Maps Platform key adds bus and train directions, traffic, tolls and their prices, avoiding tolls, highways or
+  ferries, gas prices, and Google's places and weather. Google charges past its free monthly amount.</p>
+  <label for="s-key">Google API key</label><input id="s-key" placeholder="Paste your key here">
+  <button id="s-savekey">Save and test the key</button>
+</main>
+
+<main id="help" class="page" hidden>
+  <h1 id="help-title">Help</h1>
+  <button class="back">Back to the first screen</button>
+  <div id="h-out" class="lines"></div>
+  <button id="h-done">Done</button>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <h2 id="dlg-title"></h2>
+  <div id="dlg-body"></div>
+</dialog>
+<script src="core.js"></script>
+<script src="sounds.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

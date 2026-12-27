@@ -1,0 +1,26 @@
+body { font: 18px/1.5 "Segoe UI", system-ui, sans-serif; margin: 0 1.2em 2em; background: #fff; color: #111; }
+.status { position: sticky; top: 0; background: #f3eefa; margin: 0 -1.2em; padding: .5em 1.2em; min-height: 1.5em; border-bottom: 1px solid #c9b8e0; }
+h1 { font-size: 1.6em; margin: .6em 0 .3em; }
+h2 { font-size: 1.25em; margin: 1.2em 0 .3em; }
+h3 { font-size: 1.05em; margin: .8em 0 .2em; }
+button { font: inherit; padding: .45em .9em; margin: .2em .3em .2em 0; border: 1px solid #6a2c91; background: #f7f2fc; border-radius: 6px; cursor: pointer; }
+button:focus, select:focus, input:focus, [tabindex]:focus { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+select, input { font: inherit; padding: .3em; margin: .2em 0 .5em; min-width: 18em; }
+label { display: block; margin-top: .5em; }
+.checks label { display: block; margin: .3em 0; }
+.checks input { min-width: 0; width: 1.2em; height: 1.2em; vertical-align: middle; margin-right: .4em; }
+.grid label { margin-bottom: 0; }
+.lines p { margin: .3em 0; }
+.rows button { display: block; width: 100%; text-align: left; background: #fff; border-color: #bbb; }
+.hint { color: #444; font-size: .9em; margin-top: 0; }
+dialog { font: inherit; border: 2px solid #6a2c91; border-radius: 8px; padding: 1em 1.4em; min-width: 22em; }
+dialog button { display: block; width: 100%; text-align: left; }
+@media (prefers-color-scheme: dark) {
+  body { background: #161616; color: #eee; }
+  .status { background: #2a2136; border-color: #4b3b62; }
+  button { background: #2a2136; color: #eee; border-color: #9a6cc4; }
+  .rows button { background: #1e1e1e; border-color: #555; }
+  dialog { background: #1e1e1e; color: #eee; }
+  .hint { color: #bbb; }
+  select, input { background: #1e1e1e; color: #eee; border: 1px solid #777; }
+}
