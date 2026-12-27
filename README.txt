@@ -87,6 +87,45 @@ place by GPS, weather, alerts and a notification, nearby search,
 directions, flying, exploring the map and settings. Version 1.1 test
 notes are in the GitHub release.
 
+Talking Maps for Windows (new, December 2026)
+=============================================
+
+TalkingMaps-Setup.exe, in the GitHub release, installs Talking Maps on
+Windows 10 or 11, for you only (no administrator password needed).
+TalkingMaps-Windows.zip is the same app without an installer: unzip it
+and run TalkingMaps.exe. Windows SmartScreen may warn that it doesn't
+know the app: choose More info, then Run anyway.
+
+It is the same app as on the phone, made for NVDA, JAWS and Narrator:
+plain labelled buttons and boxes, a heading for each part of a page,
+and results one line each, so the Down arrow reads the next one. The
+status line at the top says what Talking Maps is doing.
+- The Go menu opens each section: Control+1 Weather, Control+2
+  Alerts, Control+3 Explore the map, Control+4 Nearby, Control+5
+  Directions, Control+6 Places, Control+7 Settings, F1 Help, and
+  Control+0 or Alt+Left Arrow for the first screen. F5 checks every
+  place now.
+- Closing the window keeps Talking Maps watching in the notification
+  area, by the clock on the taskbar, and it starts there when Windows
+  starts (turn either off in Settings). Weather alerts, rain or snow,
+  nice days, traffic and trip reminders come as Windows notifications,
+  with the same sound effects, and are spoken with a Windows voice.
+- On Explore the map, the arrow keys move north, south, east and west
+  on the move buttons, and Plus and Minus zoom.
+- Use where I am now works it out from your internet connection, so
+  it may only find your city. Type your address for better results.
+- Share trip copies the trip, to paste into an email or a message.
+  Open the trip in Google Maps shows it in your web browser.
+- Your places and settings are kept in your own Windows profile.
+
+Building it on Linux:
+  nix-shell -p curl unzip zip nsis imagemagick --run windows/build.sh
+This makes windows/build/TalkingMaps-Setup.exe and
+TalkingMaps-Windows.zip. The window is in windows/app/www; the map
+and weather services are asked from windows/app/main.js and
+windows/app/watcher.js, and windows/app/www/core.js turns their
+answers into the same sentences as the phone.
+
 Building it (on Sona or any NixOS computer)
   nix-shell sdk.nix --run ./build.sh
 This makes build/TalkingMaps.apk. It is signed with release.keystore,
